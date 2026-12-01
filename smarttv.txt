@@ -4,11 +4,13 @@
 # Changelog: https://github.com/drmessano/adguard-whitelists/commits/main/smarttv.txt
 # License: https://mit-license.org/
 #
-# Last modified: 1 April 2022
+# Last modified: 1 December 2026
 #
 
 # Panasonic
 @@||myhomescreen.tv^
+# Firmware download (blocked: update notice shows but won't install)
+@@||vcs.vdspf.com^
 
 # Sony
 @@||sony.tv^
@@ -28,6 +30,8 @@
 # Philips
 @@||nettvservices.com^
 @@||corio.com^
+# Philips Hue Bridge
+@@||www.ecdinterface.philips.com^
 
 # Samsung
 @@||samsung.com^
@@ -42,6 +46,16 @@
 @@||samsungads.com^
 @@||samsungyosemite.com^
 @@||samsungelectronics.com^
+# Firmware updates
+@@||samsungcloudcdn.com^
+# App store and login on older models
+@@||infolink.pavv.co.kr^
+# Account login
+@@||sso.internetat.tv^
+# App store icons
+@@||d1oxlq5h9kq8q5.cloudfront.net^
+# YouTube on Series 7
+@@||ns11.whois.co.kr^
 
 # Vizio
 @@||vizio.com^
@@ -49,10 +63,42 @@
 # Hisense Smart TV
 @@||hismarttv.com^
 
+# Sharp (Opera OS)
+@@||time-a.timefreq.bldrdoc.gov^
+@@||api.accuweather.com^
+
+# Toshiba
+@@||file2fxm.azureedge.net^
+
+# Xiaomi Mi TV
+@@||data.mistat.intl.xiaomi.com^
+
+# Amazon Fire TV
+@@||device-messaging-na.amazon.com^
+@@||mas-sdk.amazon.com^
+@@||mas-ext.amazon.com^
+@@||msh.amazon.co.uk^
+# App installation and updates
+@@||amazonadsi-a.akamaihd.net^
+
 # Roku
 @@||roku.com^
 @@||ravm.tv^
 
+# Opera TV browser updates
+@@||geo.opera.com^
+
+# Yamaha AV receivers (firmware updates)
+@@||avpro.global.yamaha.com^
+
+# HbbTV
+@@||hbbtv.zdf.de^
+@@||hbbtv.prosieben.de^
+@@||hbbtv.redbutton.de^
+@@||hbbtv.kika.de^
+@@||itv.ard.de^
+
+# Streaming services
 @@||netflix.com^
 @@||hulu.com^
 @@||spotify.com^
@@ -60,18 +106,18 @@
 @@||hbo.com^
 @@||vudu.com^
 @@||deezer.com^
+@@||dzcdn.net^
+@@||api.nfl.com^
 
 # SiliconDust HDHomeRun
 @@||hdhomerun.com^
 
-Hulu, DisneyPlus, and others need this
+# Hulu, DisneyPlus, and others need this
 @@||conviva.com^
 
-TV Providers with Stream Apps
+# TV Providers with Stream Apps
 @@||comcast.net^
 @@||xfinity.com^
 @@||cox.net^
 @@||spectrum.com^
 @@||wowway.com^
-@@||cox.net^
-
