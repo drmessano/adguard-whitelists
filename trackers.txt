@@ -5,7 +5,7 @@
 # License: https://mit-license.org/
 # Source: EasyPrivacy tracking servers (easylist/easylist easyprivacy_trackingservers*.txt, excluding _international)
 #
-# Last modified: 7 December 2026
+# Last modified: 8 December 2026
 #
 
 @@||google-analytics-cn.com^
@@ -3264,6 +3264,7 @@
 @@||artfulsavage.com^
 @@||arthustler.net^
 @@||articledemon.com^
+@@||artistdid.com^
 @@||arubahello.com^
 @@||askdriver.com^
 @@||aspiringapples.com^
@@ -3309,6 +3310,7 @@
 @@||balloonbelieve.com^
 @@||ballsbanana.com^
 @@||balsamicpixels.com^
+@@||banalennui.com^
 @@||bananabarrel.com^
 @@||bandborder.com^
 @@||bandboxprints.com^
@@ -3321,6 +3323,7 @@
 @@||barrelcider.com^
 @@||bartcons.com^
 @@||baseboosters.com^
+@@||basicmeet.com^
 @@||basketballbelieve.com^
 @@||baskettexture.com^
 @@||bastingart.com^
@@ -3337,6 +3340,7 @@
 @@||beddingdownbaby.com^
 @@||bedsberry.com^
 @@||beelinecolor.com^
+@@||beepmess.com^
 @@||beewhispering.com^
 @@||beginnerpancake.com^
 @@||begoniaflora.com^
@@ -3367,6 +3371,7 @@
 @@||bigworldfashion.com^
 @@||bijouxbee.com^
 @@||bikeexerciser.com^
+@@||bikeparade.net^
 @@||bikepaws.com^
 @@||bikesboard.com^
 @@||bilingualgeek.com^
@@ -3462,6 +3467,7 @@
 @@||browserguides.net^
 @@||bruisebaseball.com^
 @@||brunchforher.com^
+@@||brushedpoly.com^
 @@||bubblyaction.com^
 @@||bucketlistbob.com^
 @@||buddycanvas.com^
@@ -3747,6 +3753,7 @@
 @@||curveshore.com^
 @@||curvycry.com^
 @@||cushiondrum.com^
+@@||customizejackets.com^
 @@||cutecalculator.com^
 @@||cutechin.com^
 @@||cutsmarter.net^
@@ -4090,6 +4097,7 @@
 @@||flystranger.com^
 @@||flysupercars.com^
 @@||flyyoung.net^
+@@||focalvocabulary.com^
 @@||focusfitwear.com^
 @@||folderplan.com^
 @@||followborder.com^
@@ -4800,6 +4808,7 @@
 @@||onlinestarten.net^
 @@||onlystreets.com^
 @@||onlywoofs.com^
+@@||opalcut.com^
 @@||opalquill.com^
 @@||operationchicken.com^
 @@||operationnail.com^

@@ -5,7 +5,7 @@
 # License: https://mit-license.org/
 # Source: EasyPrivacy third-party rules (easylist/easylist easyprivacy/easyprivacy_thirdparty.txt)
 #
-# Last modified: 7 December 2026
+# Last modified: 8 December 2026
 #
 
 @@-client-tracking.goodgamestudios.com/
@@ -3066,6 +3066,7 @@
 @@||uct.service.usercentrics.eu^
 @@||ufe.helixo.co/scripts/sdk.min.js
 @@||uhit.eu/id/$third-party
+@@||uhoh.etke.cc^
 @@||uid.mediacorp.sg^
 @@||uilogging.tcdevops.com^
 @@||uim.tifbs.net^
