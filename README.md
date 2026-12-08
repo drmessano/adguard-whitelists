@@ -1,16 +1,18 @@
 # adguard-whitelists
-ADGuard Whitelists
+AdGuard Home allowlists that undo the two most common kinds of collateral damage from ad and tracker blocking. All lists rebuild nightly from upstream sources.
 
-Not much here to read yet.
+  * **smarttv.txt** - Make TV's Smart Again. Dropping ads is great until the TV doesn't work. Allows every domain [Perflyst's Smart TV blocklist](https://github.com/Perflyst/PiHoleBlocklist) blocks or flags as breaking TVs, rolled up to the vendor's domain, plus common streaming and ISP app domains.
 
-  * **smarttv.txt** - Make TV's Smart Again.  Dropping Ads is great until the TV doesn't work.  This hopefully helps.
+    Every rule carries `$ctag=device_tv`, so it **only applies to clients tagged as TVs**. Phones and PCs keep blocking Samsung, LG and Roku ad and telemetry domains. In AdGuard Home, add each TV as a persistent client under *Settings > Client settings* and give it the `device_tv` tag. Untagged TVs get nothing from this list.
 
-  * **trackers.txt** - The #1 complaint from users is basic links in emails, Tweets, etc not opening because we're blocking trackers.  Ad Blocking? Sure.  Blocking Malicious sites?  Heck yeah!  But blocking trackers is problematic, so lets not do that.
+  * **smarttv-untagged.txt** - The same list without the tag, for setups that can't tag clients. It applies to every device on the network, so it also unblocks TV ad and telemetry domains for everyone.
+
+  * **trackers.txt** - The #1 complaint from users is links in emails, search results and sponsored posts that don't open, because the click-tracking redirect in front of them is blocked. This list allows those redirect domains (Mailchimp, SendGrid, HubSpot, Google Ads clicks, affiliate networks) without unblocking tracking pixels. Mirrors [HaGeZi's Allowlist Referral](https://github.com/hagezi/dns-blocklists).
+
+  * **thirdparty.txt** - Retired. Contains no rules; remove it from your setup.
 
 ## How the lists are built
 
-`build.py` runs nightly from GitHub Actions and commits any changes.
+`build.py` runs nightly from GitHub Actions and commits any changes. A list's *Last modified* date only changes when its rules do.
 
-  * **trackers.txt** - EasyPrivacy's tracking-server rules (`easyprivacy_trackingservers*.txt`, excluding `_international`) as allow rules, reduced to host-level rules a DNS filter can apply.
-  * **thirdparty.txt** - EasyPrivacy's `easyprivacy_thirdparty.txt` as allow rules.
-  * **smarttv.txt** - Maintained by hand. The build checks it for bad rules and warns when [Perflyst's Smart TV list](https://github.com/Perflyst/PiHoleBlocklist) allows a host this list doesn't cover.
+Smart TV domains are rolled up to their registered domain using the [Public Suffix List](https://publicsuffix.org/), so `api.cid.samba.tv` becomes `samba.tv`. Hosts on shared infrastructure (CloudFront, Akamai, Azure, AWS, Amazon, Google, DoubleClick) stay exact hostnames, so the list never opens up a whole CDN or ad platform.
