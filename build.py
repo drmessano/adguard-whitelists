@@ -4,11 +4,10 @@
 trackers.txt           HaGeZi's Allowlist Referral: the click-tracking and
                        affiliate redirect domains that break links in emails,
                        search results and sponsored posts.
-smarttv.txt            Every host Perflyst's Smart TV blocklist mentions,
-                       rolled up to its registered domain and limited to
-                       clients tagged device_tv in AdGuard Home.
-smarttv-untagged.txt   The same list without the tag, for setups that can't
-                       tag clients. It applies to every device on the network.
+smarttv.txt            TV vendor and breakage hosts from Perflyst's Smart TV
+                       blocklist, rolled up to registered domains. Global:
+                       applies to every device, so Perflyst's cross-vendor
+                       ad and analytics networks are left out.
 thirdparty.txt         Retired. Left in place so existing subscribers get an
                        empty list, not a 404. The build doesn't touch it.
 
@@ -65,13 +64,9 @@ LISTS = {
               "# Source: HaGeZi's Allowlist Referral (hagezi/dns-blocklists)"),
     "smarttv.txt": dict(
         title="Smart TV Whitelist",
-        about="# Applies only to clients tagged device_tv in AdGuard Home.\n"
-              "# Tag your TVs under Settings > Client settings, or this list does nothing.\n"
-              "# Source: Perflyst/PiHoleBlocklist SmartTV-AGH.txt, rolled up to registered domains"),
-    "smarttv-untagged.txt": dict(
-        title="Smart TV Whitelist (untagged)",
-        about="# Same as smarttv.txt but applies to EVERY device on the network,\n"
-              "# including the TV ad and telemetry domains. Use smarttv.txt if you can tag clients.\n"
+        about="# Keeps smart TV apps, logins and updates working behind ad blocking.\n"
+              "# Applies to every device. Cross-vendor ad networks (advertising.com,\n"
+              "# DoubleClick, smartclip, SpotX, Alphonso, Nielsen) stay blocked.\n"
               "# Source: Perflyst/PiHoleBlocklist SmartTV-AGH.txt, rolled up to registered domains"),
 }
 
@@ -110,39 +105,64 @@ class Suffixes:
         return ".".join(labels[-2:])
 
 
+# Perflyst sections that hold cross-vendor ad and analytics networks rather
+# than TV vendor services. Hosts blocked there are never allowed, not even
+# through a parent domain. Hosts Perflyst flags there as needed still are.
+AD_SECTIONS = ("multiple brands", "other useless connections", "amazon fire tv (third-party)")
+SECTION = re.compile(r"! ([A-Z][^#:]*)$")
+
+
 def perflyst_hosts(lines):
-    """Every hostname Perflyst blocks, allows or flags in a comment."""
-    hosts = []
-    for line in lines:
-        line = line.strip().lower()
-        if line.startswith("!"):
-            line = line[1:].strip()
-        token = line.split()[0] if line.split() else ""
+    """Return (wanted, excluded) hostnames from Perflyst's list.
+
+    wanted: hosts it blocks, allows or flags in a comment, outside the ad
+    sections, plus hosts flagged as needed inside them.
+    excluded: hosts it blocks inside the ad sections.
+    """
+    wanted, excluded, section = [], [], ""
+    for raw in lines:
+        line = raw.strip()
+        m = SECTION.match(line)
+        if m and "." not in m.group(1).split()[0]:
+            section = m.group(1).strip().lower()
+            continue
+        blocked = not line.startswith(("!", "@@"))
+        body = line.lstrip("!").strip().lower()
+        token = body.split()[0] if body.split() else ""
         token = token.removeprefix("@@").lstrip("|").split("$")[0].rstrip("^|")
         if "://" in token or not HOST.fullmatch(token):
             continue
-        hosts.append(token)
-    return hosts
+        if blocked and section.startswith(AD_SECTIONS):
+            excluded.append(token)
+        else:
+            wanted.append(token)
+    return wanted, excluded
 
 
 def build_smarttv():
     psl = Suffixes(fetch(PSL))
+    wanted, excluded = perflyst_hosts(fetch(PERFLYST))
+
+    def covers_excluded(domain):
+        return any(e == domain or e.endswith("." + domain) for e in excluded)
+
     out = []
-    for host in perflyst_hosts(fetch(PERFLYST)) + TV_EXTRAS:
+    for host in wanted + TV_EXTRAS:
         if "*" in host:
             # Wildcard rules: roll up only when the part after the last
             # wildcard is a clean registered domain (api.*.hismarttv.com).
             tail = host.rsplit("*", 1)[1].lstrip(".-")
             reg = psl.registered(tail) if HOST.fullmatch(tail) else None
-            out.append(reg if reg and not shared(host) else host)
-            continue
-        reg = psl.registered(host)
-        out.append(host if reg is None or shared(host) else reg)
+        else:
+            reg = psl.registered(host)
+        if reg is None or shared(host) or covers_excluded(reg):
+            out.append(host)
+        else:
+            out.append(reg)
     # Drop duplicates and anything already covered by a parent domain.
     uniq = sorted(set(out), key=lambda h: h.split(".")[::-1])
-    keep = [h for h in uniq
+    return [h for h in uniq
             if not any(h != p and h.endswith("." + p) for p in uniq if "*" not in p)]
-    return keep
 
 
 def build_referral():
@@ -187,8 +207,7 @@ def main():
             sys.exit(f"{name}: only {len(rules)} rules built, refusing to write (upstream problem?)")
 
     write("trackers.txt", referral)
-    write("smarttv.txt", [f"@@||{h}^$ctag=device_tv" for h in tv])
-    write("smarttv-untagged.txt", [f"@@||{h}^" for h in tv])
+    write("smarttv.txt", [f"@@||{h}^" for h in tv])
 
 
 if __name__ == "__main__":
