@@ -7,7 +7,7 @@
 # because their click-tracking redirect is blocked.
 # Source: HaGeZi's Allowlist Referral (hagezi/dns-blocklists)
 #
-# Last modified: 9 December 2026
+# Last modified: 16 December 2026
 #
 
 @@||*-go.kelkoogroup.net^
@@ -972,3 +972,4 @@
 @@||xg4ken.com^
 @@||xprrtupdate.com^
 @@||yellowbook.com^
+@@||trck.linkster.co^
